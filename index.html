@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fbe4ef">
+  <title>Bianca | 100 motivos pra viver</title>
+  <!-- Instalar na tela inicial (iPhone e Android) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/app/app-180.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Bianca">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="identity">
+        <!-- TROCAR A FOTO DA BIANCA: coloque a nova imagem na pasta assets
+             e mude o nome no src abaixo (ex.: assets/nova-foto.jpg). Foto quadrada fica melhor. -->
+        <div class="avatar"><img src="assets/fotos/bianca.png" alt="Foto da Bianca"></div>
+        <div class="identity-copy">
+          <h1 id="nickname">Bianca</h1>
+          <p>100 motivos pra viver</p>
+        </div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" role="switch" aria-checked="false" aria-label="Modo escuro">
+        <span class="knob"><span class="sun">☀</span><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.500z"/></svg></span>
+      </button>
+    </header>
+
+    <main>
+      <section class="inbox" id="inbox" hidden aria-label="Todas as mensagens">
+        <h2>Mensagens</h2>
+        <input id="search" type="search" placeholder="Buscar dia ou palavra" aria-label="Buscar mensagens" autocomplete="off">
+        <div class="chips" id="filters"></div>
+        <div class="inbox-tools">
+          <select id="sort" aria-label="Ordenar">
+            <option value="new">Mais recentes</option>
+            <option value="old">Mais antigas</option>
+            <option value="long">Mais longas</option>
+            <option value="short">Mais curtas</option>
+          </select>
+          <button type="button" id="surprise">🎲 Me surpreenda</button>
+        </div>
+        <div id="inboxList"></div>
+      </section>
+
+      <section class="profile" id="profile" hidden aria-label="Perfil da Bia"></section>
+
+      <section class="mural" id="mural" hidden aria-label="Mural de memórias">
+        <h2>Mural</h2>
+        <div id="muralList"></div>
+      </section>
+
+      <button type="button" class="back-button" id="backButton" hidden>‹ Voltar às mensagens</button>
+      <section class="day-selector" aria-label="Navegação entre os dias">
+        <button class="arrow" id="prevDay" aria-label="Dia anterior"><img src="assets/icones/claro/arrow-left.png" alt=""></button>
+        <div class="day-heading-wrap" id="dayHeadingWrap"><h2 id="dayHeading">Dia 17</h2></div>
+        <button class="arrow" id="nextDay" aria-label="Próximo dia"><img src="assets/icones/claro/arrow-right.png" alt=""></button>
+      </section>
+
+      <section class="music-player" aria-label="Música do dia">
+        <div class="album-art" aria-hidden="true">♫</div>
+        <div class="track-info">
+          <strong id="trackTitle">O Mundo é nosso</strong>
+          <span id="trackArtist">Djonga, Coyote Beatz, BK</span>
+        </div>
+        <audio id="dayAudio" preload="none"></audio>
+        <button class="play-button" id="playButton" aria-label="Tocar música"><img src="assets/icones/claro/play.png" alt=""></button>
+      </section>
+
+      <article class="message-card" id="messageCard">
+        <div class="card-topline">
+          <span class="day-count" id="dayCount">Dia 17/100</span>
+          <button class="expand-button" id="expandButton" aria-label="Expandir mensagem" title="Expandir mensagem"><img src="assets/icones/claro/expand.png" alt=""></button>
+        </div>
+        <div class="message-content" id="messageContent">
+          <h3>💜 100 motivos pra viver Bianca</h3>
+          <p>Hoje eu quero te agradecer por ser minha amiga, pelos rolês que já tivemos, pelas conversas e por todas as vezes que você me tirou de casa e me fez viver um pouquinho mais. Sou grato por cada momento que compartilhamos e por ter você na minha vida.</p>
+          <p>E o motivo para continuar vivendo é você continuar sendo exatamente quem é, sem perder esse seu jeitinho único, e ser feliz todos os dias. Que você consiga ser cada dia mais feliz, realizar seus sonhos e encontrar motivos para sorrir até nos dias mais difíceis. Nunca deixe de ser você! 💜</p>
+        </div>
+        <div class="message-actions">
+          <div class="reaction-wrap">
+            <button class="reaction-button" id="reactionButton" aria-label="Reagir à mensagem"><img src="assets/icones/claro/reaction.png" alt=""></button>
+            <div class="reaction-picker" id="reactionPicker" hidden>
+              <button data-emoji="💜">💜</button><button data-emoji="❤️">❤️</button>
+              <button data-emoji="🥹">🥹</button><button data-emoji="😂">😂</button>
+              <button data-emoji="😍">😍</button><button data-emoji="✨">✨</button>
+            </div>
+          </div>
+          <button class="comment-button" id="commentButton">comentar...</button>
+          <button class="save-button" id="saveButton" aria-label="Salvar mensagem" title="Salvar mensagem"><img src="assets/icones/claro/bookmark.png" alt=""></button>
+        </div>
+      </article>
+
+      <nav class="bottom-nav" aria-label="Navegação principal">
+        <button class="nav-item active" data-page="Início"><img class="nav-icon" src="assets/icones/claro/home-active.png" data-inactive="assets/icones/claro/home.png" data-active="assets/icones/claro/home-active.png" alt=""><span>Início</span></button>
+        <button class="nav-item" data-page="Bia"><img class="nav-icon" src="assets/icones/claro/person.png" data-inactive="assets/icones/claro/person.png" data-active="assets/icones/claro/person-active.png" alt=""><span>Bia</span></button>
+        <button class="nav-item" data-page="Mensagens"><img class="nav-icon" src="assets/icones/claro/calendar.png" data-inactive="assets/icones/claro/calendar.png" data-active="assets/icones/claro/calendar-active.png" alt=""><span>Mensagens</span></button>
+        <button class="nav-item" data-page="Mural"><img class="nav-icon" src="assets/icones/claro/gallery.png" data-inactive="assets/icones/claro/gallery.png" data-active="assets/icones/claro/gallery-active.png" alt=""><span>Mural</span></button>
+      </nav>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="commentModal" hidden>
+    <section class="comment-modal" role="dialog" aria-modal="true" aria-labelledby="commentTitle">
+      <div class="modal-heading"><h2 id="commentTitle">Comentários</h2><button id="closeComments" aria-label="Fechar">×</button></div>
+      <div class="comments-list" id="commentsList"><p class="empty-comments">Ainda não tem comentários. Seja a primeira a comentar! 💜</p></div>
+      <div class="quick-emojis" id="quickEmojis"><button type="button">❤️</button><button type="button">🙌</button><button type="button">🔥</button><button type="button">👏</button><button type="button">🥹</button><button type="button">😍</button><button type="button">😂</button></div>
+      <form id="commentForm" class="comment-form">
+        <img class="comment-avatar" src="assets/fotos/bianca.png" alt="">
+        <input id="commentInput" type="text" maxlength="240" enterkeyhint="send" placeholder="Adicione um comentário..." autocomplete="off">
+        <button type="submit">Publicar</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="dados/messages.js"></script>
+  <script src="dados/mural.js"></script>
+  <script src="dados/perfil.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
